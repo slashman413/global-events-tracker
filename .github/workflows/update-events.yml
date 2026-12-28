@@ -31,11 +31,14 @@ jobs:
       - name: Fetch global events
         run: python fetch_events.py
 
+      - name: Render events into index.html and sitemap.xml
+        run: python render_static.py
+
       - name: Commit updated events
         run: |
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config user.name "github-actions[bot]"
-          git add events_data.json geo_cache.json || true
+          git add events_data.json geo_cache.json index.html sitemap.xml
           git diff --staged --quiet || git commit -m "chore: daily events update $(date -u +'%Y-%m-%d %H:%M UTC')"
           git push
 
