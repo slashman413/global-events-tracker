@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T08:07:50.746344+00:00",
+  "updated": "2026-12-28T08:20:16.020881+00:00",
   "total": 60,
   "events": [
     {
@@ -803,22 +803,6 @@
       "color": "#ef4444"
     },
     {
-      "id": "511aecb5",
-      "title": "Friendships, fathers and sons – Caliban's Sydney-Hobart journey",
-      "summary": "Ian Creak has made many friendships through sailing; those connections continue this year on his Hobart-bound boat Caliban, including two father-and-son duos.",
-      "category": "General",
-      "icon": "📰",
-      "continent": "Oceania",
-      "severity": "low",
-      "source": "ABC Australia",
-      "url": "https://www.abc.net.au/news/2026-12-25/friendships-fathers-sons-caliban-sydney-hobart-journey/107458142",
-      "timestamp": "2026-12-24T18:30:00+00:00",
-      "location": "Sydney",
-      "lat": -33.8698,
-      "lon": 151.2083,
-      "color": "#06b6d4"
-    },
-    {
       "id": "b9d94357",
       "title": "Cummins and Hazlewood return for Boxing Day Test",
       "summary": "Captain Pat Cummins and fellow star quick Josh Hazlewood will return for the Boxing Day Test as Australia attempt to avoid a historic series defeat to New Zealand.",
@@ -960,6 +944,22 @@
       "location": "Oceania",
       "lat": -25.27,
       "lon": 133.78,
+      "color": "#06b6d4"
+    },
+    {
+      "id": "8f752790",
+      "title": "Australia stumbles into untimely transition, with NZ poised to profit",
+      "summary": "Australia's Test team is officially in transition, and New Zealand's methodical takeover suggests more pain could be ahead.",
+      "category": "General",
+      "icon": "📰",
+      "continent": "Oceania",
+      "severity": "low",
+      "source": "ABC Australia",
+      "url": "https://www.abc.net.au/news/2026-12-27/australia-new-zealand-boxing-day-test-day-two-analysis/107539056",
+      "timestamp": "2026-12-27T07:52:18+00:00",
+      "location": "Australia",
+      "lat": -24.7761,
+      "lon": 134.755,
       "color": "#06b6d4"
     }
   ]
