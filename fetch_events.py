@@ -25,7 +25,7 @@ Usage:
 """
 
 import json, time, hashlib, re, os
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Optional
 import requests
 import feedparser
@@ -152,6 +152,9 @@ SEVERITY_MAP = {
     "high":     ["attack","strike","earthquake","hurricane","flood","crisis","missile","airstrike","killed","dead"],
     "medium":   ["protest","sanction","disaster","fire","explosion","ceasefire","arrested","injured"],
 }
+
+SEV_ORDER = {"critical": 0, "high": 1, "medium": 2, "low": 3}
+MAX_AGE_DAYS = 7
 
 # ── Country → Geocode Cache ───────────────────────────────────────────────────
 _GEO_CACHE: dict = {}
@@ -343,9 +346,11 @@ def fetch_continent(name: str, cfg: dict, max_per_continent: int = 10) -> list[d
                     "color":     color,
                 }
 
-    # Sort by severity desc, take top N
-    sev_order = {"critical": 0, "high": 1, "medium": 2, "low": 3}
-    result = sorted(events.values(), key=lambda x: (sev_order.get(x["severity"], 4), x["timestamp"]))
+    # Recent stories first, then severity, then newest. Feeds keep some features for
+    # weeks; stories older than MAX_AGE_DAYS only fill slots nothing newer can take.
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=MAX_AGE_DAYS)).isoformat()
+    result = sorted(events.values(), key=lambda x: x["timestamp"], reverse=True)
+    result.sort(key=lambda x: (x["timestamp"] < cutoff, SEV_ORDER.get(x["severity"], 4)))
     return result[:max_per_continent]
 
 
@@ -366,9 +371,9 @@ def main():
         save_cache()
         time.sleep(0.5)
 
-    # Final sort: critical first, then by continent + timestamp
-    sev_order = {"critical": 0, "high": 1, "medium": 2, "low": 3}
-    all_events.sort(key=lambda x: (sev_order.get(x["severity"], 4), x["continent"], x["timestamp"]))
+    # Final sort: critical first, then by continent, newest first
+    all_events.sort(key=lambda x: x["timestamp"], reverse=True)
+    all_events.sort(key=lambda x: (SEV_ORDER.get(x["severity"], 4), x["continent"]))
 
     output = {
         "updated": datetime.now(timezone.utc).isoformat(),

@@ -128,6 +128,14 @@
   .events a:hover { text-decoration: underline; }
   .ev-meta { display: block; }
   .ev-counts { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; }
+  .events section { scroll-margin-top: 16px; }
+  .events p { margin: 8px 0; }
+  .events h3.ev-q { font-size: 15px; margin: 20px 0 4px; }
+  .ev-table-wrap { overflow-x: auto; margin: 14px 0; }
+  .ev-table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  .ev-table th, .ev-table td { text-align: left; padding: 7px 10px; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .events ul.ev-notes { list-style: disc; padding-left: 20px; color: #9a9ac0; font-size: 13px; }
+  .events > section { margin-top: 44px; }
   .jump-link { color: #a5b4fc; font-size: 12px; white-space: nowrap; }
   @media (max-width: 600px) {
     .header { flex-direction: column; align-items: flex-start; }
@@ -177,6 +185,7 @@
   gtag('js', new Date());
   gtag('config', 'G-MY95FHB8JG');
 </script>
+<!-- ssr:jsonld --><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://slashmantools.us/global-events-tracker/", "url": "https://slashmantools.us/global-events-tracker/", "name": "Global Event Tracker: World Events Today on a 3D Globe", "inLanguage": "en", "dateModified": "2026-12-31T16:06:04+00:00"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the Global Event Tracker?", "acceptedAnswer": {"@type": "Answer", "text": "It is a free page that collects world news headlines from public RSS feeds once a day, places each one on a 3D globe and lists it by region with a link to the publisher. The December 31, 2026 update has 60 headlines from 9 feeds across 6 regions."}}, {"@type": "Question", "name": "How often is the tracker updated?", "acceptedAnswer": {"@type": "Answer", "text": "Once a day, by a scheduled job. The last update ran on December 31, 2026 at 16:06 UTC. The newest story in it was published on December 31, 2026, and 43 of 60 stories were published in the 48 hours before the update."}}, {"@type": "Question", "name": "Is this a real-time or live event map?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a daily snapshot of news headlines, so a story that breaks after the update appears the next day at the earliest. For breaking news, go to the publishers directly."}}, {"@type": "Question", "name": "How are events chosen and placed on the map?", "acceptedAnswer": {"@type": "Answer", "text": "A script reads each region's feeds, keeps stories that mention that region, and picks up to 10. Stories from the past 7 days come first, ordered by a severity label and then by date. The map position is a city named in the story, or a country if no city is named, looked up in OpenStreetMap. If neither is found, the marker sits near the centre of the region."}}, {"@type": "Question", "name": "How reliable are the topic and severity labels?", "acceptedAnswer": {"@type": "Answer", "text": "Treat them as rough. Simple keyword rules set both, with no human review, so a sports report that mentions an attack can be labelled high severity. Read the linked article before relying on a label."}}, {"@type": "Question", "name": "Is the tracker free, and can I use the data?", "acceptedAnswer": {"@type": "Answer", "text": "It is free and needs no account. The current list is available as a JSON file, events_data.json, on this site. The headlines and articles belong to their publishers."}}]}]}</script><!-- /ssr:jsonld -->
 </head>
 <body>
 
@@ -196,105 +205,170 @@
 
 <!-- Written by render_static.py; do not edit between the markers -->
 <main id="events" class="events"><!-- ssr:events -->
-  <h2>World events list, updated <time datetime="2026-12-31">December 31, 2026</time></h2>
+  <h2>World events list, updated <time datetime="2026-12-31T16:06Z">December 31, 2026</time></h2>
   <p>60 events from news feeds, grouped by region. Updated once a day.</p>
   <ul class="ev-counts">
+    <li><a href="#latest">Latest</a></li>
     <li><a href="#events-africa">Africa: 10</a></li>
     <li><a href="#events-americas">Americas: 10</a></li>
     <li><a href="#events-asia">Asia: 10</a></li>
     <li><a href="#events-europe">Europe: 10</a></li>
     <li><a href="#events-middle-east">Middle East: 10</a></li>
     <li><a href="#events-oceania">Oceania: 10</a></li>
+    <li><a href="#sources">Sources</a></li>
+    <li><a href="#faq">FAQ</a></li>
   </ul>
+  <section id="latest">
+    <h2>Latest world events</h2>
+    <p>The 10 most recently published stories in this update, across all regions.</p>
+    <ul>
+      <li><a href="https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Russia and Ukraine swap hundreds more prisoners as new year ceasefire under way</a><span class="ev-meta">Russia · BBC Europe · <time datetime="2026-12-31">December 31, 2026</time></span></li>
+      <li><a href="https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Iran warns it is &#x27;locked and loaded&#x27;, as Trump reportedly weighs major US strikes</a><span class="ev-meta">Iran · BBC MidEast · <time datetime="2026-12-31">December 31, 2026</time></span></li>
+      <li><a href="https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Al Jazeera cameraman killed in drone strike on hotel in Sudan</a><span class="ev-meta">Sudan · BBC Africa · <time datetime="2026-12-31">December 31, 2026</time></span></li>
+      <li><a href="https://www.thehindu.com/business/Economy/us-widens-section-232-tariffs-to-include-refined-copper-experts-say-indian-exports-wont-be-hit/article71876190.ece" target="_blank" rel="noopener">U.S. widens Section 232 tariffs to include refined copper, experts say Indian exports won’t be hit</a><span class="ev-meta">India · The Hindu Intl · <time datetime="2026-12-31">December 31, 2026</time></span></li>
+      <li><a href="https://www.bbc.co.uk/news/articles/cm0rrzk28w1ko?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Nigerian singer surrenders to police after concert no-show sparks deadly rampage</a><span class="ev-meta">Nigeria · BBC Africa · <time datetime="2026-12-31">December 31, 2026</time></span></li>
+      <li><a href="https://www.thehindu.com/news/international/trump-signs-bill-banning-chinese-car-sales-in-us-for-15-years/article71875976.ece" target="_blank" rel="noopener">Trump signs bill banning Chinese car sales in U.S. for 15 years</a><span class="ev-meta">Washington · The Hindu Intl · <time datetime="2026-12-31">December 31, 2026</time></span></li>
+      <li><a href="https://www.bbc.co.uk/news/articles/crvgg8qxqn5wo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Cubans tell BBC in Havana they want lives to improve but question whether US strikes will help</a><span class="ev-meta">Havana · BBC LatAm · <time datetime="2026-12-31">December 31, 2026</time></span></li>
+      <li><a href="https://www.bbc.co.uk/news/videos/c6233085kvjpo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Ukrainians hope for respite ahead of new year ceasefire</a><span class="ev-meta">Russia · BBC Europe · <time datetime="2026-12-31">December 31, 2026</time></span></li>
+      <li><a href="https://www.abc.net.au/news/2026-12-31/australia-coach-addresses-smith-retirement-speculation/106796836" target="_blank" rel="noopener">Aussie coach addresses Smith&#x27;s retirement speculation</a><span class="ev-meta">Australia · ABC Australia · <time datetime="2026-12-31">December 31, 2026</time></span></li>
+      <li><a href="https://www.thehindu.com/news/international/indian-national-arrested-in-us-on-charges-of-human-smuggling/article71825753.ece" target="_blank" rel="noopener">Indian national arrested in U.S. on charges of ‘human smuggling’</a><span class="ev-meta">Asia · The Hindu Intl · <time datetime="2026-12-31">December 31, 2026</time></span></li>
+    </ul>
+  </section>
+  <section id="summary">
+    <h2>What the December 31, 2026 update covers</h2>
+    <div class="ev-table-wrap"><table class="ev-table">
+      <thead><tr><th>Region</th><th>Stories</th><th>Published in the last 48 hours</th><th>Newest story</th></tr></thead>
+      <tbody>
+      <tr><td><a href="#events-africa">Africa</a></td><td>10</td><td>6</td><td>December 31, 2026</td></tr>
+      <tr><td><a href="#events-americas">Americas</a></td><td>10</td><td>10</td><td>December 31, 2026</td></tr>
+      <tr><td><a href="#events-asia">Asia</a></td><td>10</td><td>10</td><td>December 31, 2026</td></tr>
+      <tr><td><a href="#events-europe">Europe</a></td><td>10</td><td>5</td><td>December 31, 2026</td></tr>
+      <tr><td><a href="#events-middle-east">Middle East</a></td><td>10</td><td>2</td><td>December 31, 2026</td></tr>
+      <tr><td><a href="#events-oceania">Oceania</a></td><td>10</td><td>10</td><td>December 31, 2026</td></tr>
+      </tbody>
+    </table></div>
+    <p>Topics, set by keyword rules: Military (28), General (25), Politics (4), Technology (2), Disaster (1).</p>
+    <p>Places named in more than one story: Havana (6), Nigeria (4), Australia (3), South Africa (3), India (3), Melbourne (3), Sydney (3), Cuba (2), Russia (2), Turkey (2), Finland (2), Iran (2), China (2).</p>
+  </section>
+  <section id="regions">
+    <h2>World events by region</h2>
   <section id="events-africa">
     <h3>Africa (10)</h3>
     <ul>
-      <li><a href="https://www.bbc.co.uk/news/articles/c65y1nn50jdgo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">&#x27;His death is still in my mind&#x27; - survivors recount horror of Nigeria communal attacks</a><span class="ev-meta">Nigeria · BBC Africa · <time datetime="2026-12-18">December 18, 2026</time></span></li>
-      <li><a href="https://www.bbc.co.uk/news/articles/cmgee132pp40o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Co-pilot who survived Nigeria plane crash dies in hospital</a><span class="ev-meta">Nigeria · BBC Africa · <time datetime="2026-12-30">December 30, 2026</time></span></li>
-      <li><a href="https://www.bbc.co.uk/news/articles/cm3vvwq30vx2o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Bishop says more than 30 Christians beheaded in Mozambique</a><span class="ev-meta">Mozambique · BBC Africa · <time datetime="2026-12-31">December 31, 2026</time></span></li>
-      <li><a href="https://www.bbc.co.uk/news/articles/cm0rrzk28w1ko?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Nigerian singer surrenders to police after concert no-show sparks deadly rampage</a><span class="ev-meta">Nigeria · BBC Africa · <time datetime="2026-12-31">December 31, 2026</time></span></li>
       <li><a href="https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Al Jazeera cameraman killed in drone strike on hotel in Sudan</a><span class="ev-meta">Sudan · BBC Africa · <time datetime="2026-12-31">December 31, 2026</time></span></li>
-      <li><a href="https://www.bbc.co.uk/news/videos/c8752xd211k3o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">What we know about the Senegal migrant boat tragedy</a><span class="ev-meta">Senegal · BBC Africa · <time datetime="2026-12-03">December 3, 2026</time></span></li>
-      <li><a href="https://www.bbc.co.uk/news/videos/cq4gn63p2d35o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">&#x27;My world fell apart&#x27; - Cuban migrant deported by US to Central African Republic</a><span class="ev-meta">Africa · BBC Africa · <time datetime="2026-12-13">December 13, 2026</time></span></li>
-      <li><a href="https://www.bbc.co.uk/sport/football/articles/c962pyy8rz3ko?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">&#x27;Injustice&#x27; and safety behind Senegal&#x27;s Afcon final walk-off - Thiaw</a><span class="ev-meta">Senegal · BBC Africa · <time datetime="2026-12-16">December 16, 2026</time></span></li>
-      <li><a href="https://www.bbc.co.uk/news/articles/cme36n37y96yo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">&#x27;I feel like a beggar&#x27; - the financial burden cancer patients face in Kenya</a><span class="ev-meta">Kenya · BBC Africa · <time datetime="2026-12-19">December 19, 2026</time></span></li>
-      <li><a href="https://www.bbc.co.uk/news/articles/crgj3p62pw05o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Hiking boom draws more Kenyans to the mountains despite safety concerns</a><span class="ev-meta">Africa · BBC Africa · <time datetime="2026-12-20">December 20, 2026</time></span></li>
+      <li><a href="https://www.bbc.co.uk/news/articles/cm0rrzk28w1ko?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Nigerian singer surrenders to police after concert no-show sparks deadly rampage</a><span class="ev-meta">Nigeria · BBC Africa · <time datetime="2026-12-31">December 31, 2026</time></span></li>
+      <li><a href="https://www.bbc.co.uk/news/articles/cm3vvwq30vx2o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Bishop says more than 30 Christians beheaded in Mozambique</a><span class="ev-meta">Mozambique · BBC Africa · <time datetime="2026-12-31">December 31, 2026</time></span></li>
+      <li><a href="https://www.bbc.co.uk/sport/football/articles/crz66p11d6j8o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">How a South African teenager ended up playing with England&#x27;s 1966 winners</a><span class="ev-meta">South Africa · BBC Africa · <time datetime="2026-12-30">December 30, 2026</time></span></li>
+      <li><a href="https://www.bbc.co.uk/news/articles/cmgee132pp40o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Co-pilot who survived Nigeria plane crash dies in hospital</a><span class="ev-meta">Nigeria · BBC Africa · <time datetime="2026-12-30">December 30, 2026</time></span></li>
+      <li><a href="https://www.bbc.co.uk/news/articles/cq999vg4y8lpo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">&#x27;Rig and die&#x27;: Nigeria&#x27;s controversial social media slogan against voter fraud</a><span class="ev-meta">Nigeria · BBC Africa · <time datetime="2026-12-30">December 30, 2026</time></span></li>
+      <li><a href="https://www.bbc.co.uk/sport/cricket/articles/cq233ngvy10go?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">South Africa&#x27;s Markram fined after bat hits fan</a><span class="ev-meta">South Africa · BBC Africa · <time datetime="2026-12-29">December 29, 2026</time></span></li>
+      <li><a href="https://www.bbc.co.uk/news/articles/c98rrdk7p86yo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Party people - Nigerians find ways to enjoy &#x27;Detty December&#x27; despite economic woes</a><span class="ev-meta">Africa · BBC Africa · <time datetime="2026-12-27">December 27, 2026</time></span></li>
+      <li><a href="https://www.bbc.co.uk/news/articles/c6grrygj2ndwo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Love Is Blind South Africa fuels debate over paying bride prices</a><span class="ev-meta">South Africa · BBC Africa · <time datetime="2026-12-26">December 26, 2026</time></span></li>
+      <li><a href="https://www.bbc.co.uk/news/articles/c65y1nn50jdgo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">&#x27;His death is still in my mind&#x27; - survivors recount horror of Nigeria communal attacks</a><span class="ev-meta">Nigeria · BBC Africa · <time datetime="2026-12-18">December 18, 2026</time></span></li>
     </ul>
   </section>
   <section id="events-americas">
     <h3>Americas (10)</h3>
     <ul>
-      <li><a href="https://www.bbc.co.uk/news/articles/c3lyyerrvewqo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Trump chose a limited strike on Cuba - but what comes next is unclear</a><span class="ev-meta">Washington · BBC US · <time datetime="2026-12-29">December 29, 2026</time></span></li>
-      <li><a href="https://www.bbc.co.uk/news/articles/cmzxx7wv07e7o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">How the rivalry between the US and Cuba began</a><span class="ev-meta">Havana · BBC US · <time datetime="2026-12-29">December 29, 2026</time></span></li>
-      <li><a href="https://www.bbc.co.uk/news/articles/cwj33e3vxmglo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">&#x27;Huge disappointment&#x27; or &#x27;very hopeful&#x27;: How Americans feel about Cuba strikes</a><span class="ev-meta">Cuba · BBC US · <time datetime="2026-12-29">December 29, 2026</time></span></li>
-      <li><a href="https://www.bbc.co.uk/news/articles/ckn88ye6e4v5o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">&#x27;It&#x27;s bombs, not thunder&#x27;: Cubans at home and abroad react to US attack</a><span class="ev-meta">Americas · BBC LatAm · <time datetime="2026-12-29">December 29, 2026</time></span></li>
-      <li><a href="https://www.bbc.co.uk/news/articles/c6p99y8k31xgo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Why US strike on Cuba won&#x27;t play out like its attack on Venezuela</a><span class="ev-meta">Havana · BBC LatAm · <time datetime="2026-12-29">December 29, 2026</time></span></li>
-      <li><a href="https://www.bbc.co.uk/news/videos/c5y44vxzvd3eo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">&#x27;Stop being a bully&#x27;: Americans protest overnight against Cuba strikes</a><span class="ev-meta">Los Angeles · BBC LatAm · <time datetime="2026-12-29">December 29, 2026</time></span></li>
-      <li><a href="https://www.bbc.co.uk/news/articles/crx22gw8891wo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Cubans tell of anxiety and fears over what could follow US strikes</a><span class="ev-meta">Havana · BBC LatAm · <time datetime="2026-12-29">December 29, 2026</time></span></li>
-      <li><a href="https://www.bbc.co.uk/news/videos/c3qjjd9y514eo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">&#x27;There has to be change&#x27; and &#x27;They want to destroy us&#x27; - How people in Cuba feel after US strikes</a><span class="ev-meta">Havana · BBC LatAm · <time datetime="2026-12-29">December 29, 2026</time></span></li>
-      <li><a href="https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Trump says US talking to Cuba &#x27;on daily basis&#x27; after strikes</a><span class="ev-meta">Cuba · BBC US · <time datetime="2026-12-30">December 30, 2026</time></span></li>
+      <li><a href="https://www.bbc.co.uk/news/articles/crvgg8qxqn5wo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Cubans tell BBC in Havana they want lives to improve but question whether US strikes will help</a><span class="ev-meta">Havana · BBC LatAm · <time datetime="2026-12-31">December 31, 2026</time></span></li>
+      <li><a href="https://www.bbc.co.uk/news/videos/c8wyy7er7zxdo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Powerful storm pummels California, flooding streets and submerging vehicles</a><span class="ev-meta">Americas · BBC US · <time datetime="2026-12-30">December 30, 2026</time></span></li>
+      <li><a href="https://www.bbc.co.uk/news/videos/c83vv9ry3v1ro?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Watch: On the ground in Cuba after US strikes</a><span class="ev-meta">Havana · BBC US · <time datetime="2026-12-30">December 30, 2026</time></span></li>
+      <li><a href="https://www.bbc.co.uk/news/articles/c9gkkg7pr32no?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Analysis: Vance and Rubio navigate 2028 election tightrope after Cuba attack</a><span class="ev-meta">Cuba · BBC US · <time datetime="2026-12-30">December 30, 2026</time></span></li>
+      <li><a href="https://www.bbc.co.uk/news/articles/c5y448l1mv9ko?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Cuba &#x27;will not kneel before the empire&#x27;, President Díaz-Canel says</a><span class="ev-meta">Havana · BBC US · <time datetime="2026-12-30">December 30, 2026</time></span></li>
       <li><a href="https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">What reasons are US leaders giving for Cuba strikes?</a><span class="ev-meta">Havana · BBC US · <time datetime="2026-12-30">December 30, 2026</time></span></li>
+      <li><a href="https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Trump says US talking to Cuba &#x27;on daily basis&#x27; after strikes</a><span class="ev-meta">Cuba · BBC US · <time datetime="2026-12-30">December 30, 2026</time></span></li>
+      <li><a href="https://www.bbc.co.uk/news/videos/c3qjjd9y514eo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">&#x27;There has to be change&#x27; and &#x27;They want to destroy us&#x27; - How people in Cuba feel after US strikes</a><span class="ev-meta">Havana · BBC LatAm · <time datetime="2026-12-29">December 29, 2026</time></span></li>
+      <li><a href="https://www.bbc.co.uk/news/articles/crx22gw8891wo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Cubans tell of anxiety and fears over what could follow US strikes</a><span class="ev-meta">Havana · BBC LatAm · <time datetime="2026-12-29">December 29, 2026</time></span></li>
+      <li><a href="https://www.bbc.co.uk/news/videos/c5y44vxzvd3eo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">&#x27;Stop being a bully&#x27;: Americans protest overnight against Cuba strikes</a><span class="ev-meta">Los Angeles · BBC LatAm · <time datetime="2026-12-29">December 29, 2026</time></span></li>
     </ul>
   </section>
   <section id="events-asia">
     <h3>Asia (10)</h3>
     <ul>
-      <li><a href="https://www.thehindu.com/news/international/magnitude-6-earthquake-strikes-off-indonesias-java-island/article71875295.ece" target="_blank" rel="noopener">Magnitude 6 earthquake strikes off Indonesia&#x27;s Java island</a><span class="ev-meta">Indonesia · The Hindu Intl · <time datetime="2026-12-31">December 31, 2026</time></span></li>
+      <li><a href="https://www.thehindu.com/business/Economy/us-widens-section-232-tariffs-to-include-refined-copper-experts-say-indian-exports-wont-be-hit/article71876190.ece" target="_blank" rel="noopener">U.S. widens Section 232 tariffs to include refined copper, experts say Indian exports won’t be hit</a><span class="ev-meta">India · The Hindu Intl · <time datetime="2026-12-31">December 31, 2026</time></span></li>
+      <li><a href="https://www.thehindu.com/news/international/trump-signs-bill-banning-chinese-car-sales-in-us-for-15-years/article71875976.ece" target="_blank" rel="noopener">Trump signs bill banning Chinese car sales in U.S. for 15 years</a><span class="ev-meta">Washington · The Hindu Intl · <time datetime="2026-12-31">December 31, 2026</time></span></li>
       <li><a href="https://www.thehindu.com/news/international/indian-national-arrested-in-us-on-charges-of-human-smuggling/article71825753.ece" target="_blank" rel="noopener">Indian national arrested in U.S. on charges of ‘human smuggling’</a><span class="ev-meta">Asia · The Hindu Intl · <time datetime="2026-12-31">December 31, 2026</time></span></li>
-      <li><a href="https://www.bbc.co.uk/news/articles/cj93rx4wy4dro?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Indian courts have more than 50 million pending cases - can AI help?</a><span class="ev-meta">India · BBC Asia · <time datetime="2026-12-28">December 28, 2026</time></span></li>
-      <li><a href="https://www.bbc.co.uk/news/videos/cqj9914kk88ko?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Indian-administered Kashmir sees heaviest snowfall in a decade</a><span class="ev-meta">Asia · BBC Asia · <time datetime="2026-12-28">December 28, 2026</time></span></li>
-      <li><a href="https://www.bbc.co.uk/news/articles/crn44yd9q1d5o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Why Sheikh Hasina&#x27;s attempt to return is dividing Bangladesh</a><span class="ev-meta">Bangladesh · BBC Asia · <time datetime="2026-12-28">December 28, 2026</time></span></li>
-      <li><a href="https://www.bbc.co.uk/news/articles/cm0rrz0pxwe2o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Eleven-year-old becomes Mongolia&#x27;s top Buddhist leader</a><span class="ev-meta">Mongolia · BBC Asia · <time datetime="2026-12-30">December 30, 2026</time></span></li>
-      <li><a href="https://www.bbc.co.uk/news/articles/cmwyyd0j8nndo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Singapore charges man with assaulting elderly stall owner who patted his daughter&#x27;s head</a><span class="ev-meta">Singapore · BBC Asia · <time datetime="2026-12-30">December 30, 2026</time></span></li>
-      <li><a href="https://www.bbc.co.uk/news/articles/cqkggzx1818ro?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">South Korea set to end year with no foreign adoptions, for first time in 70 years</a><span class="ev-meta">South Korea · BBC Asia · <time datetime="2026-12-30">December 30, 2026</time></span></li>
-      <li><a href="https://www.bbc.co.uk/news/articles/cvzeede52dldo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">New Dune film to be released in China despite cancellation of premiere</a><span class="ev-meta">China · BBC Asia · <time datetime="2026-12-30">December 30, 2026</time></span></li>
-      <li><a href="https://www.bbc.co.uk/news/articles/c9vgg16xdmm1o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">The &#x27;quiet&#x27; Indian films that made a mark in 2026</a><span class="ev-meta">Asia · BBC Asia · <time datetime="2026-12-30">December 30, 2026</time></span></li>
+      <li><a href="https://www.thehindu.com/news/international/us-authorities-arrest-28-year-old-indian-convicted-of-child-cruelty-sexual-battery/article71875515.ece" target="_blank" rel="noopener">U.S. authorities arrest 28-year-old Indian convicted of child cruelty, sexual battery</a><span class="ev-meta">India · The Hindu Intl · <time datetime="2026-12-31">December 31, 2026</time></span></li>
+      <li><a href="https://www.thehindu.com/news/international/former-maldivian-president-expresses-concern-over-maldivian-human-rights-commissions-statement-on-official-denied-entry-into-india/article71875630.ece" target="_blank" rel="noopener">Former Maldivian President expresses concern over Maldivian Human Rights Commission’s statement on official denied entry into India</a><span class="ev-meta">India · The Hindu Intl · <time datetime="2026-12-31">December 31, 2026</time></span></li>
+      <li><a href="https://www.thehindu.com/news/international/tightening-control-an-innovation-push-in-chinas-year-of-contestation/article71869220.ece" target="_blank" rel="noopener">Tightening control, an innovation push in China’s year of contestation</a><span class="ev-meta">China · The Hindu Intl · <time datetime="2026-12-31">December 31, 2026</time></span></li>
+      <li><a href="https://www.channelnewsasia.com/world/japanese-restaurants-us-soaring-salmon-roe-prices-6744326" target="_blank" rel="noopener">Japanese restaurants in the US face soaring salmon roe prices as catches plunge</a><span class="ev-meta">United States · Channel NewsAsia · <time datetime="2026-12-31">December 31, 2026</time></span></li>
+      <li><a href="https://www.thehindu.com/news/international/china-extends-tariff-suspensions-on-canadian-farm-seafood-goods-through-2028/article71875330.ece" target="_blank" rel="noopener">China extends tariff suspensions on Canadian farm, seafood goods through 2028</a><span class="ev-meta">China · The Hindu Intl · <time datetime="2026-12-31">December 31, 2026</time></span></li>
+      <li><a href="https://www.thehindu.com/news/international/magnitude-6-earthquake-strikes-off-indonesias-java-island/article71875295.ece" target="_blank" rel="noopener">Magnitude 6 earthquake strikes off Indonesia&#x27;s Java island</a><span class="ev-meta">Indonesia · The Hindu Intl · <time datetime="2026-12-31">December 31, 2026</time></span></li>
+      <li><a href="https://www.thehindu.com/news/international/xi-jinping-tells-vladimir-putin-will-maintain-close-exchanges-in-2027-state-media/article71875178.ece" target="_blank" rel="noopener">Xi Jinping tells Vladimir Putin will ‘maintain close exchanges’ in 2027: state media</a><span class="ev-meta">Beijing · The Hindu Intl · <time datetime="2026-12-31">December 31, 2026</time></span></li>
     </ul>
   </section>
   <section id="events-europe">
     <h3>Europe (10)</h3>
     <ul>
-      <li><a href="https://www.bbc.co.uk/news/articles/cqrkkm5v2038o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Ukrainians in &#x27;tormented city&#x27; see life upended by Russian strikes</a><span class="ev-meta">Europe · BBC Europe · <time datetime="2026-12-21">December 21, 2026</time></span></li>
-      <li><a href="https://www.bbc.co.uk/news/videos/c9lyylzgen4xo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">What we know about Ukraine&#x27;s new ballistic missile</a><span class="ev-meta">Ukraine · BBC Europe · <time datetime="2026-12-22">December 22, 2026</time></span></li>
-      <li><a href="https://www.bbc.co.uk/news/articles/cmq55l7xl5qpo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Finland accuses Russia of new airspace violation, days after shooting down suspected missile</a><span class="ev-meta">Finland · BBC Europe · <time datetime="2026-12-26">December 26, 2026</time></span></li>
-      <li><a href="https://www.bbc.co.uk/news/videos/c6744epz0vk0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">What Russia thinks of US strikes on Cuba</a><span class="ev-meta">Moscow · BBC Europe · <time datetime="2026-12-28">December 28, 2026</time></span></li>
-      <li><a href="https://www.bbc.co.uk/news/articles/c9m223jg817po?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Putin admits Russian cruise missile entered Finnish airspace</a><span class="ev-meta">Europe · BBC Europe · <time datetime="2026-12-28">December 28, 2026</time></span></li>
-      <li><a href="https://www.bbc.co.uk/news/articles/cw200dg3jmzyo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Ukrainian pilot among four killed in plane crash near Nigerian airport</a><span class="ev-meta">Europe · BBC Europe · <time datetime="2026-12-29">December 29, 2026</time></span></li>
-      <li><a href="https://www.bbc.co.uk/news/videos/c64gg0w0x2j3o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Finland&#x27;s president tells BBC how Putin apologised for downed Russian missile</a><span class="ev-meta">Finland · BBC Europe · <time datetime="2026-12-29">December 29, 2026</time></span></li>
-      <li><a href="https://www.euronews.com/video/2026/12/31/leverkusen-building-collapse-crews-clear-debris-after-eight-killed" target="_blank" rel="noopener">Leverkusen building collapse: crews clear debris after eight killed</a><span class="ev-meta">Germany · Euronews · <time datetime="2026-12-30">December 30, 2026</time></span></li>
-      <li><a href="https://www.euronews.com/2026/12/31/at-least-23-killed-as-tour-bus-en-route-to-tbilisi-skids-off-icy-road-in-eastern-turkey" target="_blank" rel="noopener">At least 23 killed as tour bus en route to Tbilisi skids off icy road in eastern Turkey</a><span class="ev-meta">Turkey · Euronews · <time datetime="2026-12-31">December 31, 2026</time></span></li>
+      <li><a href="https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Russia and Ukraine swap hundreds more prisoners as new year ceasefire under way</a><span class="ev-meta">Russia · BBC Europe · <time datetime="2026-12-31">December 31, 2026</time></span></li>
       <li><a href="https://www.bbc.co.uk/news/videos/c6233085kvjpo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Ukrainians hope for respite ahead of new year ceasefire</a><span class="ev-meta">Russia · BBC Europe · <time datetime="2026-12-31">December 31, 2026</time></span></li>
+      <li><a href="https://www.euronews.com/2026/12/31/at-least-23-killed-as-tour-bus-en-route-to-tbilisi-skids-off-icy-road-in-eastern-turkey" target="_blank" rel="noopener">At least 23 killed as tour bus en route to Tbilisi skids off icy road in eastern Turkey</a><span class="ev-meta">Turkey · Euronews · <time datetime="2026-12-31">December 31, 2026</time></span></li>
+      <li><a href="https://www.euronews.com/video/2026/12/31/leverkusen-building-collapse-crews-clear-debris-after-eight-killed" target="_blank" rel="noopener">Leverkusen building collapse: crews clear debris after eight killed</a><span class="ev-meta">Germany · Euronews · <time datetime="2026-12-30">December 30, 2026</time></span></li>
+      <li><a href="https://www.bbc.co.uk/news/videos/c64gg0w0x2j3o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Finland&#x27;s president tells BBC how Putin apologised for downed Russian missile</a><span class="ev-meta">Finland · BBC Europe · <time datetime="2026-12-29">December 29, 2026</time></span></li>
+      <li><a href="https://www.bbc.co.uk/news/articles/cw200dg3jmzyo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Ukrainian pilot among four killed in plane crash near Nigerian airport</a><span class="ev-meta">Europe · BBC Europe · <time datetime="2026-12-29">December 29, 2026</time></span></li>
+      <li><a href="https://www.bbc.co.uk/news/articles/c9m223jg817po?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Putin admits Russian cruise missile entered Finnish airspace</a><span class="ev-meta">Europe · BBC Europe · <time datetime="2026-12-28">December 28, 2026</time></span></li>
+      <li><a href="https://www.bbc.co.uk/news/videos/c6744epz0vk0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">What Russia thinks of US strikes on Cuba</a><span class="ev-meta">Moscow · BBC Europe · <time datetime="2026-12-28">December 28, 2026</time></span></li>
+      <li><a href="https://www.bbc.co.uk/news/articles/cmq55l7xl5qpo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Finland accuses Russia of new airspace violation, days after shooting down suspected missile</a><span class="ev-meta">Finland · BBC Europe · <time datetime="2026-12-26">December 26, 2026</time></span></li>
+      <li><a href="https://www.bbc.co.uk/news/videos/c37004k7zk2ro?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">&#x27;The silence frightens us&#x27;: Ceasefire brings uneasy Christmas calm for Ukrainians</a><span class="ev-meta">Europe · BBC Europe · <time datetime="2026-12-24">December 24, 2026</time></span></li>
     </ul>
   </section>
   <section id="events-middle-east">
     <h3>Middle East (10)</h3>
     <ul>
-      <li><a href="https://www.bbc.co.uk/news/articles/c6ly7jgv7jzdo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Inside Saudi Arabia, Houthi attacks test kingdom&#x27;s image of security</a><span class="ev-meta">Riyadh · BBC MidEast · <time datetime="2026-11-27">November 27, 2026</time></span></li>
-      <li><a href="https://www.bbc.co.uk/news/articles/cv5y1pzre737o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">The retired Israeli generals protecting Palestinians from West Bank settler attacks</a><span class="ev-meta">West Bank · BBC MidEast · <time datetime="2026-12-01">December 1, 2026</time></span></li>
-      <li><a href="https://www.bbc.co.uk/news/articles/crz99pyd2xn3o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Houthis and Yemen government trade blame after strike kills 17</a><span class="ev-meta">Yemen · BBC MidEast · <time datetime="2026-12-22">December 22, 2026</time></span></li>
-      <li><a href="https://www.bbc.co.uk/news/articles/cmrllk3glgp1o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Two women killed by intercepted Houthi missile debris in Riyadh, officials say</a><span class="ev-meta">Riyadh · BBC MidEast · <time datetime="2026-12-27">December 27, 2026</time></span></li>
-      <li><a href="https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Funeral held for Hezbollah commander killed in Israeli strike</a><span class="ev-meta">Middle East · BBC MidEast · <time datetime="2026-12-27">December 27, 2026</time></span></li>
       <li><a href="https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Iran warns it is &#x27;locked and loaded&#x27;, as Trump reportedly weighs major US strikes</a><span class="ev-meta">Iran · BBC MidEast · <time datetime="2026-12-31">December 31, 2026</time></span></li>
-      <li><a href="https://www.bbc.co.uk/news/articles/cx7v2d8q879eo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">&#x27;I tell my son it&#x27;s just fireworks&#x27;: Life inside Yemeni city besieged by Houthis</a><span class="ev-meta">Middle East · BBC MidEast · <time datetime="2026-11-20">November 20, 2026</time></span></li>
-      <li><a href="https://www.bbc.co.uk/news/articles/cm8x0ve4yd7wo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Desperate appeals from women on death row in Iran after protests</a><span class="ev-meta">Iran · BBC MidEast · <time datetime="2026-11-26">November 26, 2026</time></span></li>
-      <li><a href="https://www.bbc.co.uk/news/articles/c50mmvep8xwzo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Scores injured as pro-Netanyahu protesters clash with Israeli police</a><span class="ev-meta">Tel Aviv · BBC MidEast · <time datetime="2026-12-27">December 27, 2026</time></span></li>
+      <li><a href="https://www.bbc.co.uk/news/articles/ckwyydy89njyo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Flydubai co-pilot to stand trial in UAE on hijacking and terrorism charges</a><span class="ev-meta">Uae · BBC MidEast · <time datetime="2026-12-30">December 30, 2026</time></span></li>
+      <li><a href="https://www.bbc.co.uk/news/articles/c63ee1yv4gy0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Britons detained in Iran sign joint letter by Europeans appealing for help</a><span class="ev-meta">Iran · BBC MidEast · <time datetime="2026-12-28">December 28, 2026</time></span></li>
+      <li><a href="https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Funeral held for Hezbollah commander killed in Israeli strike</a><span class="ev-meta">Middle East · BBC MidEast · <time datetime="2026-12-27">December 27, 2026</time></span></li>
+      <li><a href="https://www.bbc.co.uk/news/articles/cmrllk3glgp1o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Two women killed by intercepted Houthi missile debris in Riyadh, officials say</a><span class="ev-meta">Riyadh · BBC MidEast · <time datetime="2026-12-27">December 27, 2026</time></span></li>
       <li><a href="https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Beirut flights to resume after street protests stopped air travel</a><span class="ev-meta">Beirut · BBC MidEast · <time datetime="2026-12-27">December 27, 2026</time></span></li>
+      <li><a href="https://www.bbc.co.uk/news/articles/c50mmvep8xwzo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Scores injured as pro-Netanyahu protesters clash with Israeli police</a><span class="ev-meta">Tel Aviv · BBC MidEast · <time datetime="2026-12-27">December 27, 2026</time></span></li>
+      <li><a href="https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC</a><span class="ev-meta">Turkey · BBC MidEast · <time datetime="2026-12-26">December 26, 2026</time></span></li>
+      <li><a href="https://www.bbc.co.uk/news/articles/crz99pyd2xn3o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Houthis and Yemen government trade blame after strike kills 17</a><span class="ev-meta">Yemen · BBC MidEast · <time datetime="2026-12-22">December 22, 2026</time></span></li>
+      <li><a href="https://www.bbc.co.uk/news/articles/cv5y1pzre737o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">The retired Israeli generals protecting Palestinians from West Bank settler attacks</a><span class="ev-meta">West Bank · BBC MidEast · <time datetime="2026-12-01">December 1, 2026</time></span></li>
     </ul>
   </section>
   <section id="events-oceania">
     <h3>Oceania (10)</h3>
     <ul>
+      <li><a href="https://www.abc.net.au/news/2026-12-31/australia-coach-addresses-smith-retirement-speculation/106796836" target="_blank" rel="noopener">Aussie coach addresses Smith&#x27;s retirement speculation</a><span class="ev-meta">Australia · ABC Australia · <time datetime="2026-12-31">December 31, 2026</time></span></li>
+      <li><a href="https://www.abc.net.au/news/2026-12-31/melbourne-to-hobart-yacht-race-decided-by-just-59-seconds/107547844" target="_blank" rel="noopener">Melbourne to Hobart yacht race decided by just 59 seconds</a><span class="ev-meta">Melbourne · ABC Australia · <time datetime="2026-12-31">December 31, 2026</time></span></li>
       <li><a href="https://www.abc.net.au/news/2026-12-31/australia-new-zealand-black-caps-scg-test-starc-renshaw/107547478" target="_blank" rel="noopener">Injured Aussie pair &#x27;touch and go&#x27; to face Black Caps in series finale</a><span class="ev-meta">Australia · ABC Australia · <time datetime="2026-12-31">December 31, 2026</time></span></li>
-      <li><a href="https://www.abc.net.au/news/2026-12-29/tahlia-gibson-tennis-ranking-rises-australias-womens-number-one/107542950" target="_blank" rel="noopener">Rising star Gibson just getting started after breakout year</a><span class="ev-meta">Oceania · ABC Australia · <time datetime="2026-12-29">December 29, 2026</time></span></li>
-      <li><a href="https://www.abc.net.au/news/2026-12-29/australia-new-zealand-boxing-day-test-day-four-analysis/107542982" target="_blank" rel="noopener">Gritty Smith leads Australia&#x27;s riposte to make a game of MCG Test</a><span class="ev-meta">Australia · ABC Australia · <time datetime="2026-12-29">December 29, 2026</time></span></li>
-      <li><a href="https://www.abc.net.au/news/2026-12-30/cricket-australia-new-zealand-boxing-day-test-cameron-green/107544404" target="_blank" rel="noopener">Green hints at reason for failure to convert Test starts</a><span class="ev-meta">Oceania · ABC Australia · <time datetime="2026-12-29">December 29, 2026</time></span></li>
-      <li><a href="https://www.abc.net.au/news/2026-12-30/sydney-hobart-yacht-race-overall-bci-origami/107544492" target="_blank" rel="noopener">&#x27;We are French, it&#x27;s typical&#x27;: Cheese cravings after Sydney Hobart triumph</a><span class="ev-meta">Sydney · ABC Australia · <time datetime="2026-12-29">December 29, 2026</time></span></li>
-      <li><a href="https://www.abc.net.au/news/2026-12-30/australia-vs-new-zealand-boxing-day-test-live-updates-day-five/107543468" target="_blank" rel="noopener">Boxing Day Test ends in a draw as rain washes out thrilling finale</a><span class="ev-meta">Sydney · ABC Australia · <time datetime="2026-12-29">December 29, 2026</time></span></li>
-      <li><a href="https://www.abc.net.au/news/2026-12-30/steve-smith-retirement-brought-into-focus-after-mcg/107545678" target="_blank" rel="noopener">Steve Smith says he is unsure whether this is his last MCG Test</a><span class="ev-meta">Australia · ABC Australia · <time datetime="2026-12-30">December 30, 2026</time></span></li>
-      <li><a href="https://www.abc.net.au/news/2026-12-30/cadibarra-wins-line-honours-in-revised-melbourne-to-hobart/107545906" target="_blank" rel="noopener">Cadibarra wins Line Honours in revised Melbourne to Hobart yacht race</a><span class="ev-meta">Melbourne · ABC Australia · <time datetime="2026-12-30">December 30, 2026</time></span></li>
-      <li><a href="https://www.abc.net.au/news/2026-12-30/australia-new-zealand-boxing-day-test-day-five-analysis/107545452" target="_blank" rel="noopener">Denied the epic finish, Australia and NZ leave MCG with contrasting emotions</a><span class="ev-meta">Sydney · ABC Australia · <time datetime="2026-12-30">December 30, 2026</time></span></li>
+      <li><a href="https://www.abc.net.au/news/2026-12-31/perth-lynx-beats-geelong-venom-wnbl/107546860" target="_blank" rel="noopener">Fast-finishing Lynx ends WNBL losing run against Venom</a><span class="ev-meta">Perth · ABC Australia · <time datetime="2026-12-30">December 30, 2026</time></span></li>
+      <li><a href="https://www.abc.net.au/news/2026-12-31/cricket-black-caps-new-zealand-australia-test-series/107546752" target="_blank" rel="noopener">Black Caps claim to have &#x27;a lot of gas&#x27; as they chase rare series win</a><span class="ev-meta">Sydney · ABC Australia · <time datetime="2026-12-30">December 30, 2026</time></span></li>
+      <li><a href="https://www.abc.net.au/news/2026-12-31/bbl-sydney-thunder-perth-scorcher-tanveer-sangha-catch/107546716" target="_blank" rel="noopener">Thunder pull off breathtaking catch in massive BBL win over Scorchers</a><span class="ev-meta">Sydney · ABC Australia · <time datetime="2026-12-30">December 30, 2026</time></span></li>
       <li><a href="https://www.abc.net.au/news/2026-12-31/pat-cummins-confident-in-australia-after-boxing-day-test/107546310" target="_blank" rel="noopener">Captain Cummins says MCG Test ended with best two days of the series</a><span class="ev-meta">Melbourne · ABC Australia · <time datetime="2026-12-30">December 30, 2026</time></span></li>
+      <li><a href="https://www.abc.net.au/news/2026-12-30/australia-new-zealand-boxing-day-test-day-five-analysis/107545452" target="_blank" rel="noopener">Denied the epic finish, Australia and NZ leave MCG with contrasting emotions</a><span class="ev-meta">Sydney · ABC Australia · <time datetime="2026-12-30">December 30, 2026</time></span></li>
+      <li><a href="https://www.abc.net.au/news/2026-12-30/cadibarra-wins-line-honours-in-revised-melbourne-to-hobart/107545906" target="_blank" rel="noopener">Cadibarra wins Line Honours in revised Melbourne to Hobart yacht race</a><span class="ev-meta">Melbourne · ABC Australia · <time datetime="2026-12-30">December 30, 2026</time></span></li>
+      <li><a href="https://www.abc.net.au/news/2026-12-30/steve-smith-retirement-brought-into-focus-after-mcg/107545678" target="_blank" rel="noopener">Steve Smith says he is unsure whether this is his last MCG Test</a><span class="ev-meta">Australia · ABC Australia · <time datetime="2026-12-30">December 30, 2026</time></span></li>
     </ul>
+  </section>
+  </section>
+  <section id="sources">
+    <h2>Where the events come from</h2>
+    <p>Feeds in this update, with the number of stories from each: BBC Africa (10), BBC MidEast (10), ABC Australia (10), The Hindu Intl (9), BBC Europe (8), BBC US (6), BBC LatAm (4), Euronews (2), Channel NewsAsia (1).</p>
+    <p>This page tracks news headlines. For researched or sensor-based event data, use a specialist source:</p>
+    <ul class="ev-notes">
+      <li><a href="https://acleddata.com/" target="_blank" rel="noopener">ACLED</a>: political violence and protest</li>
+      <li><a href="https://www.cfr.org/global-conflict-tracker" target="_blank" rel="noopener">CFR Global Conflict Tracker</a>: background on ongoing conflicts</li>
+      <li><a href="https://eonet.gsfc.nasa.gov/" target="_blank" rel="noopener">NASA EONET</a>: natural events</li>
+      <li><a href="https://rsoe-edis.org/eventMap" target="_blank" rel="noopener">RSOE EDIS</a>: emergencies and disasters</li>
+      <li><a href="https://gdeltproject.org/" target="_blank" rel="noopener">GDELT</a>: a large database of events found in world news</li>
+    </ul>
+  </section>
+  <section id="faq">
+    <h2>Questions about the tracker</h2>
+    <h3 class="ev-q">What is the Global Event Tracker?</h3>
+    <p>It is a free page that collects world news headlines from public RSS feeds once a day, places each one on a 3D globe and lists it by region with a link to the publisher. The December 31, 2026 update has 60 headlines from 9 feeds across 6 regions.</p>
+    <h3 class="ev-q">How often is the tracker updated?</h3>
+    <p>Once a day, by a scheduled job. The last update ran on December 31, 2026 at 16:06 UTC. The newest story in it was published on December 31, 2026, and 43 of 60 stories were published in the 48 hours before the update.</p>
+    <h3 class="ev-q">Is this a real-time or live event map?</h3>
+    <p>No. It is a daily snapshot of news headlines, so a story that breaks after the update appears the next day at the earliest. For breaking news, go to the publishers directly.</p>
+    <h3 class="ev-q">How are events chosen and placed on the map?</h3>
+    <p>A script reads each region&#x27;s feeds, keeps stories that mention that region, and picks up to 10. Stories from the past 7 days come first, ordered by a severity label and then by date. The map position is a city named in the story, or a country if no city is named, looked up in OpenStreetMap. If neither is found, the marker sits near the centre of the region.</p>
+    <h3 class="ev-q">How reliable are the topic and severity labels?</h3>
+    <p>Treat them as rough. Simple keyword rules set both, with no human review, so a sports report that mentions an attack can be labelled high severity. Read the linked article before relying on a label.</p>
+    <h3 class="ev-q">Is the tracker free, and can I use the data?</h3>
+    <p>It is free and needs no account. The current list is available as a JSON file, <a href="events_data.json">events_data.json</a>, on this site. The headlines and articles belong to their publishers.</p>
   </section>
 <!-- /ssr:events --></main>
 
@@ -326,22 +400,10 @@
   <div class="leg-row"><div class="leg-dot" style="background:#34d399;color:#34d399"></div>Low</div>
 </div>
 
-<div class="credit">Powered by <a href="https://globe.gl" target="_blank">globe.gl</a> · BBC World / Reuters / Al Jazeera RSS</div>
+<div class="credit">Powered by <a href="https://globe.gl" target="_blank">globe.gl</a> · <a href="#sources">News sources</a></div>
 
 <script src="https://unpkg.com/globe.gl@2.32.1/dist/globe.gl.min.js"></script>
 <script>
-
-// ── Embedded fallback data (used if events_data.json not yet generated) ────────
-const FALLBACK = [
-  { id:"tw001", title:"Taiwan Strait Military Exercises Escalate", summary:"PLA deploys 40+ warships and 100+ aircraft in exercises encircling Taiwan. US Seventh Fleet repositions carrier group to the Philippine Sea.", category:"Military", icon:"💥", continent:"Asia", severity:"critical", source:"Reuters", url:"https://news.google.com/search?q=Taiwan+Strait+Military+Exercises+2026", timestamp:"2026-06-17T06:00:00Z", location:"Taiwan Strait", lat:24.5, lon:120.8, color:"#ef4444" },
-  { id:"gz001", title:"Gaza Ceasefire Collapses, Strikes Resume", summary:"Three-month ceasefire ends. UN calls emergency session; 2.3M residents face acute food shortages as aid corridors are sealed.", category:"Military", icon:"💥", continent:"Middle East", severity:"critical", source:"Al Jazeera", url:"https://news.google.com/search?q=Gaza+ceasefire+2026", timestamp:"2026-06-17T03:15:00Z", location:"Gaza Strip", lat:31.35, lon:34.31, color:"#8b5cf6" },
-  { id:"ai001", title:"AI Lab Claims AGI Achievement", summary:"Major Silicon Valley lab announces internal AGI milestone. Tech stocks surge 8%. Governments call emergency safety summits.", category:"Technology", icon:"🤖", continent:"Americas", severity:"high", source:"Bloomberg", url:"https://news.google.com/search?q=AI+AGI+2026", timestamp:"2026-06-17T09:00:00Z", location:"San Francisco", lat:37.77, lon:-122.43, color:"#10b981" },
-  { id:"ys001", title:"Yellowstone Seismic Swarm: 400+ Quakes", summary:"USGS records 400+ earthquakes in 48 hours near Yellowstone caldera. No eruption risk elevated; monitoring intensified.", category:"Disaster", icon:"🌋", continent:"Americas", severity:"medium", source:"USGS / AP", url:"https://news.google.com/search?q=Yellowstone+seismic+2026", timestamp:"2026-06-16T14:00:00Z", location:"Wyoming, USA", lat:44.43, lon:-110.59, color:"#10b981" },
-  { id:"am001", title:"Amazon Deforestation Breaks Monthly Record", summary:"12,000 km² lost in 15 days — surpassing all monthly records since tracking began. Emergency summit called in Brasília.", category:"Environment", icon:"🌿", continent:"Americas", severity:"high", source:"BBC / INPE", url:"https://news.google.com/search?q=Amazon+deforestation+record+2026", timestamp:"2026-06-16T18:00:00Z", location:"Brazil", lat:-3.47, lon:-62.21, color:"#10b981" },
-  { id:"ua001", title:"Ukraine Front Line Shifts Near Kharkiv", summary:"Russian forces push south of Kharkiv with renewed air campaign. NATO emergency call convened. Civilian evacuation ordered.", category:"Military", icon:"💥", continent:"Europe", severity:"critical", source:"BBC Europe", url:"https://news.google.com/search?q=Ukraine+war+Kharkiv+2026", timestamp:"2026-06-17T05:00:00Z", location:"Kharkiv, Ukraine", lat:49.99, lon:36.23, color:"#3b82f6" },
-  { id:"ng001", title:"Nigeria Fuel Crisis Sparks Nationwide Protests", summary:"Fuel subsidies removed; pump prices triple overnight. Mass protests across Lagos, Abuja and Port Harcourt. Army deployed.", category:"Politics", icon:"🏛", continent:"Africa", severity:"high", source:"BBC Africa", url:"https://news.google.com/search?q=Nigeria+fuel+crisis+protests+2026", timestamp:"2026-06-16T10:00:00Z", location:"Lagos, Nigeria", lat:6.52, lon:3.38, color:"#f59e0b" },
-  { id:"au001", title:"Australia Declares Climate Emergency", summary:"Parliament passes historic Climate Emergency declaration. $50B green transition fund announced. Largest Pacific policy shift in a decade.", category:"Environment", icon:"🌿", continent:"Oceania", severity:"medium", source:"ABC Australia", url:"https://news.google.com/search?q=Australia+climate+emergency+2026", timestamp:"2026-06-17T01:00:00Z", location:"Canberra, Australia", lat:-35.28, lon:149.13, color:"#06b6d4" },
-];
 
 const SEV_COLORS = {
   critical: "#ef4444",
@@ -480,9 +542,9 @@ fetch('events_data.json')
     initGlobe(events);
   })
   .catch(() => {
-    console.log('Using embedded fallback data. Run fetch_events.py for live news.');
-    document.getElementById('updated-tag').textContent = 'Demo data';
-    initGlobe(FALLBACK);
+    // Never show made-up events: leave the globe empty, the list below still works
+    document.getElementById('updated-tag').textContent = 'Map data unavailable, see the list below';
+    initGlobe([]);
   });
 
 </script>
