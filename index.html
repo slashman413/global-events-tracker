@@ -162,12 +162,6 @@
     padding: 4px 13px; border-radius: 99px; text-decoration: none;
     font-size: 11.5px; font-weight: 600; transition: all .18s;
   }
-  .cta-link-saas {
-    color: #a78bfa;
-    background: rgba(167,139,250,.1);
-    border: 1px solid rgba(167,139,250,.25);
-  }
-  .cta-link-saas:hover { background: rgba(167,139,250,.2); border-color: rgba(167,139,250,.5); color: #c4b5fd; }
   .cta-link-tw {
     color: #34d399;
     background: rgba(52,211,153,.1);
@@ -554,13 +548,6 @@ fetch('events_data.json')
 <!-- Product CTA — idempotent: keyed by id="cta-products" -->
 <div id="cta-products" class="cta-bar">
   <span class="cta-label">From the maker</span>
-  <a class="cta-link cta-link-saas"
-     href="https://slashmaster6.gumroad.com/l/kuvajr?utm_source=events-tracker&amp;utm_medium=web&amp;utm_campaign=global-events-tracker"
-     target="_blank" rel="noopener"
-     onclick="try{gtag('event','cta_click',{link_id:'saas-starter'})}catch(e){}">
-    SaaS Starter Kit ↗
-  </a>
-  <span class="cta-sep">·</span>
   <a class="cta-link cta-link-tw"
      href="https://slashman413.github.io/twse-backtests/?utm_source=events-tracker&amp;utm_medium=web&amp;utm_campaign=global-events-tracker"
      target="_blank" rel="noopener"
